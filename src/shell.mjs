@@ -42,6 +42,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 34px;colo
 footer p{margin:0 0 10px}
 .note{font-size:.85rem;color:var(--mut)}
 details{margin-top:10px}
+@media(max-width:430px){table{font-size:.72rem}th,td{padding:6px 1px}th{font-size:.66rem}h1{font-size:1.3rem}.next .at{font-size:1.4rem}}
 summary{cursor:pointer;color:var(--acc);font-size:.95rem}
 `;
 
