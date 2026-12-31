@@ -14,7 +14,7 @@ export const APP_WEB = 'https://alkoran011.github.io/mawaqit-misr/';
 export const APP_APK = 'https://github.com/alkoran011/mawaqit-misr/releases/latest/download/mawaqit-latest.apk';
 
 const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-export const ar = (s) => String(s).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
+export const ar = (s) => String(s);
 
 // Offset (hours) of an IANA zone on a given date, taken at 12:00 UTC.
 export function tzOffsetHours(zone, y, m, d) {
@@ -53,14 +53,14 @@ export const dateUTC = (y, m, d) => new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
 
 export function longDate(tz, y, m, d) {
   const dt = dateUTC(y, m, d);
-  return new Intl.DateTimeFormat('ar-EG', {
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
     timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   }).format(dt);
 }
 
 export function hijri(tz, y, m, d) {
   const dt = dateUTC(y, m, d);
-  return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+  return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {
     timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
   }).format(dt);
 }
