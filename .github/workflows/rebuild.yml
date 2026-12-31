@@ -1,0 +1,38 @@
+name: rebuild prayer times
+
+on:
+  schedule:
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**', 'prayer.js']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build
+        run: node src/build.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "mawaqity-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "rebuild: prayer times $(date -u +%Y-%m-%d)"
+            git push
+          fi
